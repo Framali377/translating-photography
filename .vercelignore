@@ -1,0 +1,14 @@
+FOTO XAI/
+*.py
+check_exif.py
+correct_images.py
+compress_ai.py
+optimize_images.py
+reoptimize_exif.py
+images/ai/*.png
+images/originals/*_corrected.*
+.vscode/
+__pycache__/
+Thumbs.db
+desktop.ini
+.DS_Store
