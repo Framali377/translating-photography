@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Translating Photography — Visual Research</title>
+<meta name="description" content="Visual research project comparing documentary photography and AI-generated reconstructions from text prompts. Six photographs translated into language, then reconstructed by generative AI without seeing the originals.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://translatingphotography.it/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://translatingphotography.it/">
+<meta property="og:title" content="Translating Photography — Visual Research">
+<meta property="og:description" content="Visual research project comparing documentary photography and AI-generated reconstructions from text prompts. What survives when a photograph becomes language?">
+<meta property="og:image" content="https://translatingphotography.it/images/originals/01.jpg">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Translating Photography — Visual Research">
+<meta name="twitter:description" content="Six photographs reconstructed by generative AI from text alone. A visual research project on what survives — and what is lost — in the translation.">
+<meta name="twitter:image" content="https://translatingphotography.it/images/originals/01.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+
+/* ── RESET ────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+img{display:block;max-width:100%}
+button{cursor:pointer;font:inherit}
+[hidden]{display:none!important}
+
+/* ── TOKENS ───────────────────────────────────────────────── */
+:root{
+  --bg:#f2f0ea; --text:#161412; --dim:#3d3b38;
+  --muted:#8e8a85; --rule:#cac7bf; --soft:#dedad3;
+  --serif:'EB Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  --max:1160px; --g:clamp(28px,5.5vw,80px);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--serif);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ── NAV ──────────────────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:100;background:var(--bg);
+  border-bottom:1px solid var(--soft);padding:0 var(--g);
+  height:44px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{font-family:var(--serif);font-size:13px;color:var(--dim);
+  text-decoration:none;letter-spacing:.01em}
+.nav-links{list-style:none;display:flex;gap:40px}
+.nav-links a{font-family:var(--sans);font-size:8px;font-weight:400;
+  letter-spacing:.22em;text-transform:uppercase;text-decoration:none;
+  color:var(--muted);transition:color .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--dim)}
+
+/* ── HERO ─────────────────────────────────────────────────── */
+#hero{padding:80px var(--g) 64px;text-align:center;
+  border-bottom:1px solid var(--rule)}
+.hero-eyebrow{font-family:var(--sans);font-size:8px;letter-spacing:.20em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+h1{font-family:var(--serif);font-size:clamp(46px,7vw,96px);font-weight:400;
+  line-height:.95;letter-spacing:-.020em;margin-bottom:36px}
+.hero-method{display:flex;align-items:center;justify-content:center;
+  gap:clamp(14px,2vw,32px);flex-wrap:wrap}
+.hero-method span{font-family:var(--sans);font-size:clamp(9px,1vw,10px);
+  font-weight:300;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim)}
+.hero-method .m-arrow{color:var(--rule);font-size:16px;
+  letter-spacing:0;text-transform:none;font-weight:300}
+
+/* ── STATEMENT ────────────────────────────────────────────── */
+#statement{padding:72px var(--g) 68px;border-bottom:1px solid var(--rule)}
+.st-inner{max-width:520px;margin:0 auto}
+.cap{display:block;font-family:var(--sans);font-size:8px;font-weight:400;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.st-inner .cap{margin-bottom:28px}
+.statement-lead{font-family:var(--serif);font-size:clamp(17px,1.8vw,21px);
+  font-style:italic;line-height:1.80;color:var(--text)}
+.statement-more{margin-top:28px}
+.statement-more p{font-family:var(--serif);font-size:17px;line-height:1.86;
+  color:var(--dim);margin-bottom:22px}
+.statement-more p:last-child{margin-bottom:0}
+
+/* ── COMPARISONS SECTION ──────────────────────────────────── */
+#comparisons{padding:80px 0 0;border-bottom:1px solid var(--rule)}
+.sec-head{padding:0 var(--g);max-width:calc(var(--max) + 2*var(--g));
+  margin:0 auto 52px}
+
+/* ── WORK ─────────────────────────────────────────────────── */
+.work{max-width:var(--max);margin:0 auto;padding:0 var(--g) 80px}
+.work+.work{padding-top:80px;border-top:1px solid var(--rule)}
+.work:last-child{padding-bottom:72px}
+.work--compact{padding-bottom:56px}
+.work--compact+.work{padding-top:56px}
+.work--airy{padding-bottom:100px}
+.work--airy+.work{padding-top:100px}
+
+.work-header{display:flex;align-items:flex-start;gap:20px;margin-bottom:24px}
+.work-num{font-family:var(--sans);font-size:8px;letter-spacing:.04em;
+  color:var(--muted);min-width:22px;padding-top:5px;flex-shrink:0}
+.work-tg{flex:1}
+.work-name{font-family:var(--serif);font-size:clamp(17px,2vw,24px);
+  font-weight:400;line-height:1.08;letter-spacing:-.008em}
+.work-tool-line{display:block;font-family:var(--sans);font-size:8px;
+  font-weight:300;color:var(--muted);letter-spacing:.04em;margin-top:5px}
+
+/* ── IMAGE PAIR ───────────────────────────────────────────── */
+.image-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  background:var(--soft);
+  align-items:start;
+  cursor:zoom-in}
+.image-pair figure{
+  background:var(--bg);
+  display:flex;
+  flex-direction:column}
+
+.fig-label{
+  display:block;
+  font-family:var(--sans);font-size:6.5px;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);
+  padding-bottom:8px;
+  flex-shrink:0}
+.image-pair figure:last-child .fig-label{
+  opacity:.6}
+
+/* Native proportions — no crops, no height normalization */
+.image-pair figure img{
+  width:100%;
+  height:auto;
+  display:block}
+
+/* ── WORK META ────────────────────────────────────────────── */
+.work-meta{display:grid;grid-template-columns:3fr 2fr;gap:40px;margin-top:24px}
+.meta-label{display:block;font-family:var(--sans);font-size:7.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+
+/* ── ANALYSIS ─────────────────────────────────────────────── */
+.analysis-text{font-family:var(--serif);font-size:14px;
+  line-height:1.76;color:var(--dim)}
+.analysis-lead{font-style:italic}
+.analysis-more{margin-top:14px}
+.analysis-more p{margin-bottom:12px}
+.analysis-more p:last-child{margin-bottom:0}
+
+/* ── EXPAND BUTTONS ───────────────────────────────────────── */
+.expand-btn{display:inline-block;margin-top:16px;
+  font-family:var(--sans);font-size:8px;letter-spacing:.20em;
+  text-transform:uppercase;color:var(--muted);background:none;border:none;
+  padding:0;cursor:pointer;transition:color .2s;text-align:left}
+.expand-btn:hover{color:var(--dim)}
+
+/* ── PROMPT ───────────────────────────────────────────────── */
+.prompt-toggle{display:flex;align-items:center;gap:8px;
+  font-family:var(--sans);font-size:8px;letter-spacing:.20em;
+  text-transform:uppercase;color:var(--muted);background:none;border:none;
+  padding:0;cursor:pointer;transition:color .2s;margin-top:2px}
+.prompt-toggle:hover{color:var(--dim)}
+.pt-icon{font-size:14px;font-weight:300;line-height:1;letter-spacing:0;
+  text-transform:none;transition:transform .25s ease}
+.prompt-toggle.open .pt-icon{transform:rotate(45deg)}
+.prompt-body{margin-top:18px}
+.pb-actions{display:flex;align-items:center;justify-content:flex-end;
+  margin-bottom:12px}
+.copy-btn{font-family:var(--sans);font-size:7px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);background:none;
+  border:1px solid var(--soft);padding:3px 8px;
+  transition:color .2s,border-color .2s}
+.copy-btn:hover{color:var(--dim);border-color:var(--rule)}
+.prompt-pre{font-family:var(--mono);font-size:10px;line-height:1.90;
+  color:#877f78;background:none;border-left:1px solid var(--rule);
+  padding:0 0 0 14px;white-space:pre-wrap;word-break:break-word;
+  user-select:text;-webkit-user-select:text}
+
+/* ── MODAL ────────────────────────────────────────────────── */
+.modal{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:#111111;
+  flex-direction:column;
+  opacity:0;transition:opacity .25s ease}
+.modal.open{display:flex}
+.modal.ready{opacity:1}
+
+.modal-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 24px 0;flex-shrink:0}
+.modal-title-el{
+  font-family:var(--sans);font-size:8px;letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(255,255,255,.30)}
+.modal-close{
+  background:none;border:none;
+  font-family:var(--sans);font-size:7.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(255,255,255,.20);
+  padding:4px 0 4px 14px;transition:color .2s}
+.modal-close:hover{color:rgba(255,255,255,.65)}
+
+.modal-stage{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:10px 52px 0;min-height:0;position:relative}
+
+.modal-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  width:100%;height:100%;
+  align-items:center}
+.modal-pair figure{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;overflow:hidden;height:100%}
+.modal-pair figure img{
+  max-width:100%;max-height:100%;
+  width:auto;height:auto;
+  object-fit:contain;display:block;
+  opacity:0;transition:opacity .25s ease}
+.modal.ready .modal-pair figure img{opacity:1}
+.modal-fig-label{
+  display:block;font-family:var(--sans);font-size:6px;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.22);margin-top:8px;flex-shrink:0}
+.modal-pair figure:last-child .modal-fig-label{
+  color:rgba(255,255,255,.14)}
+
+.modal-nav-btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:none;border:none;
+  font-size:22px;line-height:1;
+  color:rgba(255,255,255,.12);
+  padding:20px 10px;
+  transition:color .2s;z-index:1}
+.modal-nav-btn:hover{color:rgba(255,255,255,.50)}
+.modal-prev{left:0}
+.modal-next{right:0}
+
+.modal-bottom{
+  display:flex;align-items:center;justify-content:center;gap:32px;
+  padding:10px 24px 16px;flex-shrink:0}
+.modal-counter{
+  font-family:var(--sans);font-size:7px;letter-spacing:.12em;
+  color:rgba(255,255,255,.16)}
+.modal-hint{
+  font-family:var(--sans);font-size:7px;letter-spacing:.12em;
+  color:rgba(255,255,255,.08)}
+
+.modal-pair figure img.dimming{opacity:0!important}
+
+/* ── RESEARCH ─────────────────────────────────────────────── */
+#research{padding:60px var(--g) 72px}
+.research-wrap{max-width:var(--max);margin:0 auto}
+.research-wrap>.cap{margin-bottom:32px}
+.research-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.rcol-head{font-family:var(--sans);font-size:7px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:14px;
+  display:block}
+.model-entry{padding:12px 0;border-bottom:1px solid var(--soft)}
+.model-entry:first-child{border-top:1px solid var(--soft)}
+.model-name{font-family:var(--serif);font-size:15px;margin-bottom:4px}
+.model-desc{font-family:var(--sans);font-size:11.5px;font-weight:300;
+  line-height:1.78;color:var(--dim)}
+.finding{display:grid;grid-template-columns:24px 1fr;gap:0 10px;
+  padding:15px 0;border-bottom:1px solid var(--soft)}
+.finding:first-child{border-top:1px solid var(--soft)}
+.f-num{font-family:var(--sans);font-size:8px;color:var(--muted);padding-top:2px}
+.f-title{font-family:var(--serif);font-size:15px;line-height:1.15;margin-bottom:5px}
+.f-desc{font-family:var(--sans);font-size:11.5px;font-weight:300;
+  line-height:1.80;color:var(--dim)}
+
+/* ── FOOTER ───────────────────────────────────────────────── */
+footer{padding:28px var(--g);border-top:1px solid var(--soft);
+  display:flex;justify-content:flex-end}
+.footer-note{font-family:var(--sans);font-size:8px;font-weight:300;
+  color:var(--muted);letter-spacing:.08em}
+
+/* ── REVEAL ───────────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(8px);
+  transition:opacity 1.1s ease,transform 1.1s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── FADE UP ──────────────────────────────────────────────── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.anim-fade-up{animation:fadeUp .32s ease forwards}
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media(max-width:860px){
+  .nav-links{display:none}
+  #hero{padding:56px 24px 48px}
+  #statement{padding:60px 24px 52px}
+  #comparisons{padding:64px 0 0}
+  .sec-head{padding:0 24px;margin-bottom:44px}
+  .work{padding:0 24px 72px}
+  .work+.work{padding-top:72px}
+  .image-pair{grid-template-columns:1fr;margin-left:-24px;margin-right:-24px}
+  .image-pair figure:last-child{border-top:2px solid var(--bg)}
+  .fig-label{padding-left:24px}
+  .work-meta{grid-template-columns:1fr;gap:28px;margin-top:24px}
+  #research{padding:80px 24px 88px}
+  .research-cols{grid-template-columns:1fr;gap:0}
+  footer{padding:24px 24px}
+  .modal-stage{padding:6px 36px 0}
+  .modal-pair{grid-template-columns:1fr;height:auto}
+  .modal-pair figure{height:auto;justify-content:flex-start}
+  .modal-pair figure img{max-height:40vh;width:100%;object-fit:contain}
+  .modal-prev{left:0;font-size:20px;padding:14px 8px}
+  .modal-next{right:0;font-size:20px;padding:14px 8px}
+  .modal-hint{display:none}
+  .modal-top{padding:14px 18px 0}
+  .modal-bottom{padding:8px 18px 14px}
+}
+@media(max-width:480px){
+  #hero{padding:60px 20px 48px}
+  h1{letter-spacing:-.014em}
+  .work{padding:0 20px 72px}
+  .work+.work{padding-top:72px}
+  .image-pair{margin-left:-20px;margin-right:-20px}
+  .fig-label{padding-left:20px}
+  .hero-method{flex-direction:column;gap:6px}
+  .hero-method .m-arrow{transform:rotate(90deg)}
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV ──────────────────────────────────────────────────── -->
+<nav>
+  <a href="#hero" class="nav-brand">Translating Photography</a>
+  <ul class="nav-links">
+    <li><a href="#comparisons">Works</a></li>
+    <li><a href="#statement">Statement</a></li>
+    <li><a href="#research">Research</a></li>
+  </ul>
+</nav>
+
+<!-- HERO ─────────────────────────────────────────────────── -->
+<section id="hero">
+  <p class="hero-eyebrow">Visual Research &nbsp;·&nbsp; 2025</p>
+  <h1>Translating<br>Photography</h1>
+  <div class="hero-method">
+    <span>Original photograph</span>
+    <span class="m-arrow">→</span>
+    <span>Written description</span>
+    <span class="m-arrow">→</span>
+    <span>AI reconstruction</span>
+  </div>
+</section>
+
+<!-- COMPARISONS ──────────────────────────────────────────── -->
+<section id="comparisons">
+  <div class="sec-head">
+    <span class="cap">Six Works</span>
+  </div>
+
+  <!-- 01 ─────────────────────────────────────────────────── -->
+  <div class="work reveal"
+    data-orig="images/originals/01.jpg"
+    data-ai="images/ai/01.jpg"
+    data-title="Red Portrait">
+    <div class="work-header">
+      <span class="work-num">01</span>
+      <div class="work-tg">
+        <h2 class="work-name">Red Portrait</h2>
+        <span class="work-tool-line">Flux</span>
+      </div>
+    </div>
+    <div class="image-pair">
+      <figure>
+        <span class="fig-label">Original Photograph</span>
+        <img src="images/originals/01.jpg" alt="Red Portrait — Original" loading="eager">
+      </figure>
+      <figure>
+        <span class="fig-label">AI Reconstruction</span>
+        <img src="images/ai/01.jpg" alt="Red Portrait — AI Reconstruction" loading="eager">
+      </figure>
+    </div>
+    <div class="work-meta">
+      <div class="analysis-col">
+        <span class="meta-label">Analysis</span>
+        <div class="analysis-text">
+          <p class="analysis-lead">Surface texture lost. Fabric pattern reproduced accurately; surface quality — flat, abrasive, lit without atmosphere — is not. Skin resolves toward genre expectation.</p>
+          <div class="analysis-more" hidden>
+            <p>Backdrop shifts from contact surface to implied depth. Facial symmetry restored where the original was imperfect. Diagonal shadow rendered geometrically correct but without the irregularity of actual light falling on actual fabric. The reconstruction is coherent. The photograph was not trying to be.</p>
+          </div>
+          <button class="expand-btn" onclick="toggleAnalysis(this)" aria-expanded="false">Continue reading</button>
+        </div>
+      </div>
+      <div class="prompt-col">
+        <span class="meta-label">Prompt</span>
+        <button class="prompt-toggle" onclick="togglePrompt(this)" aria-expanded="false">
+          <span class="toggle-label">View prompt</span>
+          <span class="pt-icon">+</span>
+        </button>
+        <div class="prompt-body" hidden>
+          <div class="pb-actions">
+            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+          </div>
+          <pre class="prompt-pre">Landscape 3:2 horizontal documentary-style portrait photograph.
+Young woman with natural curly hair centered in frame from chest upward, standing directly in front of a vivid red patterned fabric backdrop filling the entire image edge-to-edge. White t-shirt partially overexposed by harsh late afternoon sunlight. Strong diagonal shadow crossing face from upper left to lower right.
+35mm lens feel, realistic skin texture, slight softness, imperfect exposure.
+Maintain exact horizontal 3:2 framing and similar composition balance.
+Avoid fashion photography aesthetics, beauty retouching, cinematic grading and artificial bokeh.</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 ─────────────────────────────────────────────────── -->
+  <div class="work work--compact reveal"
+    data-orig="images/originals/02.jpg"
+    data-ai="images/ai/02.jpg"
+    data-title="Rock Texture">
+    <div class="work-header">
+      <span class="work-num">02</span>
+      <div class="work-tg">
+        <h2 class="work-name">Rock Texture</h2>
+        <span class="work-tool-line">ChatGPT Image Generation</span>
+      </div>
+    </div>
+    <div class="image-pair">
+      <figure>
+        <span class="fig-label">Original Photograph</span>
+        <img src="images/originals/02.jpg" alt="Rock Texture — Original" loading="lazy">
+      </figure>
+      <figure>
+        <span class="fig-label">AI Reconstruction</span>
+        <img src="images/ai/02.jpg" alt="Rock Texture — AI Reconstruction" loading="lazy">
+      </figure>
+    </div>
+    <div class="work-meta">
+      <div class="analysis-col">
+        <span class="meta-label">Analysis</span>
+        <div class="analysis-text">
+          <p class="analysis-lead">Spatial flatness fails to hold. Cracks acquire directional logic. The surface organises itself into depth without instruction.</p>
+          <div class="analysis-more" hidden>
+            <p>Tonal range correct. Fracture patterns reproduced. But anti-composition cannot survive translation — pictorial gravity reasserts automatically. Language can specify flatness. It cannot enforce it.</p>
+          </div>
+          <button class="expand-btn" onclick="toggleAnalysis(this)" aria-expanded="false">Continue reading</button>
+        </div>
+      </div>
+      <div class="prompt-col">
+        <span class="meta-label">Prompt</span>
+        <button class="prompt-toggle" onclick="togglePrompt(this)" aria-expanded="false">
+          <span class="toggle-label">View prompt</span>
+          <span class="pt-icon">+</span>
+        </button>
+        <div class="prompt-body" hidden>
+          <div class="pb-actions">
+            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+          </div>
+          <pre class="prompt-pre">Landscape 3:2 horizontal close-up documentary photograph of pale fractured rock surfaces filling the frame.
+Dense geological texture with overlapping cracked stone planes under flat daylight. No central focal subject. Slight analog grain and realistic texture rendering.
+Maintain exact horizontal 3:2 framing and texture density distribution.
+Avoid HDR treatment, fantasy geology and abstract-art aesthetics.</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 ─────────────────────────────────────────────────── -->
+  <div class="work reveal"
+    data-orig="images/originals/03.jpg"
+    data-ai="images/ai/03.jpg"
+    data-title="Night Party">
+    <div class="work-header">
+      <span class="work-num">03</span>
+      <div class="work-tg">
+        <h2 class="work-name">Night Party</h2>
+        <span class="work-tool-line">ChatGPT Image Generation</span>
+      </div>
+    </div>
+    <div class="image-pair">
+      <figure>
+        <span class="fig-label">Original Photograph</span>
+        <img src="images/originals/03.jpg" alt="Night Party — Original" loading="lazy">
+      </figure>
+      <figure>
+        <span class="fig-label">AI Reconstruction</span>
+        <img src="images/ai/03.jpg" alt="Night Party — AI Reconstruction" loading="lazy">
+      </figure>
+    </div>
+    <div class="work-meta">
+      <div class="analysis-col">
+        <span class="meta-label">Analysis</span>
+        <div class="analysis-text">
+          <p class="analysis-lead">Blur applied stylistically rather than caused optically. Peripheral figures remain legible. Flash coverage is even. The scene is readable throughout.</p>
+          <div class="analysis-more" hidden>
+            <p>Original illegibility was structural — flash falloff, mid-motion capture, uneven exposure. The reconstruction delivers managed chaos: every failure controlled, every imperfection placed. The disorder is decorative.</p>
+          </div>
+          <button class="expand-btn" onclick="toggleAnalysis(this)" aria-expanded="false">Continue reading</button>
+        </div>
+      </div>
+      <div class="prompt-col">
+        <span class="meta-label">Prompt</span>
+        <button class="prompt-toggle" onclick="togglePrompt(this)" aria-expanded="false">
+          <span class="toggle-label">View prompt</span>
+          <span class="pt-icon">+</span>
+        </button>
+        <div class="prompt-body" hidden>
+          <div class="pb-actions">
+            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+          </div>
+          <pre class="prompt-pre">Landscape 3:2 horizontal nighttime party snapshot photographed with direct flash and long exposure.
+Several young adults holding champagne glasses outdoors at night. Motion blur, noisy low-light rendering, bright flash reflections and yellow light trails. Chaotic candid composition.
+Maintain exact horizontal 3:2 framing and same foreground/background balance.
+Avoid cinematic nightlife styling and polished luxury-party aesthetics.</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 ─────────────────────────────────────────────────── -->
+  <div class="work work--airy reveal"
+    data-orig="images/originals/04.jpg"
+    data-ai="images/ai/04.jpg"
+    data-title="Escalator Symmetry">
+    <div class="work-header">
+      <span class="work-num">04</span>
+      <div class="work-tg">
+        <h2 class="work-name">Escalator Symmetry</h2>
+        <span class="work-tool-line">ChatGPT Image Generation</span>
+      </div>
+    </div>
+    <div class="image-pair">
+      <figure>
+        <span class="fig-label">Original Photograph</span>
+        <img src="images/originals/04.jpg" alt="Escalator — Original" loading="lazy">
+      </figure>
+      <figure>
+        <span class="fig-label">AI Reconstruction</span>
+        <img src="images/ai/04.jpg" alt="Escalator — AI Reconstruction" loading="lazy">
+      </figure>
+    </div>
+    <div class="work-meta">
+      <div class="analysis-col">
+        <span class="meta-label">Analysis</span>
+        <div class="analysis-text">
+          <p class="analysis-lead">Closest reconstruction in the series. Geometric structure is fully language-encodable — symmetry, depth, single figure at vanishing point. All recovered.</p>
+          <div class="analysis-more" hidden>
+            <p>Failures are material: fluorescent intervals regularised, reflections resolved symmetrically, slight off-axis lean corrected. The original was held by a person in a specific place. The reconstruction was not.</p>
+          </div>
+          <button class="expand-btn" onclick="toggleAnalysis(this)" aria-expanded="false">Continue reading</button>
+        </div>
+      </div>
+      <div class="prompt-col">
+        <span class="meta-label">Prompt</span>
+        <button class="prompt-toggle" onclick="togglePrompt(this)" aria-expanded="false">
+          <span class="toggle-label">View prompt</span>
+          <span class="pt-icon">+</span>
+        </button>
+        <div class="prompt-body" hidden>
+          <div class="pb-actions">
+            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+          </div>
+          <pre class="prompt-pre">Vertical 3:4 portrait photograph looking upward from the bottom of a long subway escalator.
+Strong central symmetry, metallic reflective surfaces, fluorescent lighting and single person ascending near upper center.
+24mm wide-angle lens feel.
+Maintain exact vertical 3:4 framing and identical perspective geometry.
+Avoid futuristic subway aesthetics and cyberpunk styling.</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 ─────────────────────────────────────────────────── -->
+  <div class="work work--airy reveal"
+    data-orig="images/originals/05.jpg"
+    data-ai="images/ai/05.jpg"
+    data-title="Market Scene">
+    <div class="work-header">
+      <span class="work-num">05</span>
+      <div class="work-tg">
+        <h2 class="work-name">Market Scene</h2>
+        <span class="work-tool-line">ChatGPT Image Generation</span>
+      </div>
+    </div>
+    <div class="image-pair">
+      <figure>
+        <span class="fig-label">Original Photograph</span>
+        <img src="images/originals/05.jpg" alt="Market Scene — Original" loading="lazy">
+      </figure>
+      <figure>
+        <span class="fig-label">AI Reconstruction</span>
+        <img src="images/ai/05.jpg" alt="Market Scene — AI Reconstruction" loading="lazy">
+      </figure>
+    </div>
+    <div class="work-meta">
+      <div class="analysis-col">
+        <span class="meta-label">Analysis</span>
+        <div class="analysis-text">
+          <p class="analysis-lead">Inventory correct: church, canopy, debris, figures. Spatial order imposed where there was none. Workers anchor the frame instead of passing through it.</p>
+          <div class="analysis-more" hidden>
+            <p>The original records incompletion — a moment between states, nothing placed, nobody performing. The reconstruction produces a legible scene. The distortion is compositional, not optical.</p>
+          </div>
+          <button class="expand-btn" onclick="toggleAnalysis(this)" aria-expanded="false">Continue reading</button>
+        </div>
+      </div>
+      <div class="prompt-col">
+        <span class="meta-label">Prompt</span>
+        <button class="prompt-toggle" onclick="togglePrompt(this)" aria-expanded="false">
+          <span class="toggle-label">View prompt</span>
+          <span class="pt-icon">+</span>
+        </button>
+        <div class="prompt-body" hidden>
+          <div class="pb-actions">
+            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+          </div>
+          <pre class="prompt-pre">Vertical 3:4 daytime street photograph of an outdoor market being dismantled in front of a large brick church facade.
+Temporary striped canopy structure partially collapsed in foreground. Scattered debris and clothing on pavement. Documentary fisheye lens rendering with slight barrel distortion and visible dark rounded lens corners.
+Maintain exact vertical 3:4 framing and architectural scale.
+Avoid corrected geometry and cinematic street-photography aesthetics.</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 ─────────────────────────────────────────────────── -->
+  <div class="work reveal"
+    data-orig="images/originals/06.jpg"
+    data-ai="images/ai/06.jpg"
+    data-title="Neon Casino Sign">
+    <div class="work-header">
+      <span class="work-num">06</span>
+      <div class="work-tg">
+        <h2 class="work-name">Neon Casino Sign</h2>
+        <span class="work-tool-line">ChatGPT Image Generation</span>
+      </div>
+    </div>
+    <div class="image-pair">
+      <figure>
+        <span class="fig-label">Original Photograph</span>
+        <img src="images/originals/06.jpg" alt="Casino Sign — Original" loading="lazy">
+      </figure>
+      <figure>
+        <span class="fig-label">AI Reconstruction</span>
+        <img src="images/ai/06.jpg" alt="Casino Sign — AI Reconstruction" loading="lazy">
+      </figure>
+    </div>
+    <div class="work-meta">
+      <div class="analysis-col">
+        <span class="meta-label">Analysis</span>
+        <div class="analysis-text">
+          <p class="analysis-lead">Visual language accurate. Neon bloom, compressed verticals, grain — all recovered. Failure operates at the material level.</p>
+          <div class="analysis-more" hidden>
+            <p>Shadow noise is uniform rather than irregular. Neon spread follows a clean radius. Sensor limits were not reached. The reconstruction knows what low-light photography looks like. It does not know what it costs.</p>
+          </div>
+          <button class="expand-btn" onclick="toggleAnalysis(this)" aria-expanded="false">Continue reading</button>
+        </div>
+      </div>
+      <div class="prompt-col">
+        <span class="meta-label">Prompt</span>
+        <button class="prompt-toggle" onclick="togglePrompt(this)" aria-expanded="false">
+          <span class="toggle-label">View prompt</span>
+          <span class="pt-icon">+</span>
+        </button>
+        <div class="prompt-body" hidden>
+          <div class="pb-actions">
+            <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+          </div>
+          <pre class="prompt-pre">Vertical 2:3 nighttime street photograph of a glowing green neon casino sign mounted on a narrow urban building facade.
+Upward street-level perspective. Deep black sky, warm tungsten lamps, visible digital noise and imperfect neon bloom.
+Maintain exact vertical 2:3 framing and architectural scale.
+Avoid cyberpunk aesthetics and ultra-clean neon rendering.</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- STATEMENT ────────────────────────────────────────────── -->
+<section id="statement">
+  <div class="st-inner reveal">
+    <span class="cap">Statement</span>
+    <p class="statement-lead">Generative models reconstruct intention with remarkable fidelity. What they cannot reconstruct is accident — the optical failure, the involuntary composition, the specific imperfection that marks a photograph as evidence of a real moment rather than an illustration of a plausible one.</p>
+    <div class="statement-more" hidden>
+      <p>The experiment produces a productive tension. On one side: six photographs, each made by a camera, a person, and a specific moment in a specific place. On the other: six AI reconstructions, generated from detailed textual descriptions of those photographs, without access to the originals. Between them: the gap between what a photograph is and what a photograph can be described as.</p>
+      <p>That gap varies. It narrows for images whose meaning is fully encoded in formal structure — symmetry, spatial depth, architectural repetition — and widens for images whose meaning depends on what the camera could not control: the accidental framing, the sensor at its limits, the partial illegibility of a scene that exceeded the exposure's capacity to resolve.</p>
+    </div>
+    <button class="expand-btn" onclick="toggleStatement(this)" aria-expanded="false">About this research</button>
+  </div>
+</section>
+
+<!-- RESEARCH ──────────────────────────────────────────────── -->
+<section id="research">
+  <div class="research-wrap reveal">
+    <span class="cap">Appendix</span>
+    <div class="research-cols">
+
+      <div>
+        <span class="rcol-head">Models used</span>
+        <ul style="list-style:none">
+          <li class="model-entry">
+            <div class="model-name">Flux — Black Forest Labs</div>
+            <div class="model-desc">Work 01.</div>
+          </li>
+          <li class="model-entry">
+            <div class="model-name">ChatGPT Image Generation — OpenAI</div>
+            <div class="model-desc">Works 02–06. GPT-4o native image generation.</div>
+          </li>
+        </ul>
+
+        <span class="rcol-head" style="margin-top:32px;display:block">Methodology</span>
+        <p style="font-family:var(--sans);font-size:11px;font-weight:300;line-height:1.76;color:var(--dim)">Each photograph described via manually written prompt. No image-to-image pipeline. All reconstructions from text alone.</p>
+      </div>
+
+      <div>
+        <span class="rcol-head">Observations</span>
+        <ol style="list-style:none">
+          <li class="finding">
+            <span class="f-num">01</span>
+            <div>
+              <div class="f-title">Geometric structure is recoverable</div>
+              <div class="f-desc">Symmetry, spatial depth, architectural repetition — all encode accurately into language and reconstruct with high fidelity.</div>
+            </div>
+          </li>
+          <li class="finding">
+            <span class="f-num">02</span>
+            <div>
+              <div class="f-title">Anti-composition cannot survive translation</div>
+              <div class="f-desc">Pictorial gravity reasserts automatically. Flatness can be specified. It cannot be enforced.</div>
+            </div>
+          </li>
+          <li class="finding">
+            <span class="f-num">03</span>
+            <div>
+              <div class="f-title">Output converges toward genre convention</div>
+              <div class="f-desc">All six reconstructions bias toward the statistical centre of their photographic category.</div>
+            </div>
+          </li>
+          <li class="finding">
+            <span class="f-num">04</span>
+            <div>
+              <div class="f-title">Accidents cannot be encoded</div>
+              <div class="f-desc">Optical failure, involuntary composition, material imperfection — these can only be caused. Language approximates. Reconstruction imitates.</div>
+            </div>
+          </li>
+          <li class="finding">
+            <span class="f-num">05</span>
+            <div>
+              <div class="f-title">Gap widens where image is most restrained</div>
+              <div class="f-desc">The photographs most resistant to description are those defined by compositional indifference and surface flatness.</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER ───────────────────────────────────────────────── -->
+<footer>
+  <span class="footer-note">Translating Photography &mdash; 2025</span>
+</footer>
+
+<!-- MODAL ────────────────────────────────────────────────── -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Image comparison viewer">
+  <div class="modal-top">
+    <span class="modal-title-el" id="modal-title-el"></span>
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">Close &nbsp;✕</button>
+  </div>
+  <div class="modal-stage">
+    <button class="modal-nav-btn modal-prev" onclick="prevWork()" aria-label="Previous work">‹</button>
+    <div class="modal-pair">
+      <figure>
+        <img id="modal-orig" src="" alt="">
+        <span class="modal-fig-label">Original Photograph</span>
+      </figure>
+      <figure>
+        <img id="modal-ai" src="" alt="">
+        <span class="modal-fig-label">AI Reconstruction</span>
+      </figure>
+    </div>
+    <button class="modal-nav-btn modal-next" onclick="nextWork()" aria-label="Next work">›</button>
+  </div>
+  <div class="modal-bottom">
+    <span class="modal-counter" id="modal-counter"></span>
+    <span class="modal-hint">← → navigate &nbsp;&nbsp; esc close</span>
+  </div>
+</div>
+
+<!-- SCRIPT ───────────────────────────────────────────────── -->
+<script>
+/* ── Scroll reveal ───────────────────────────────────────── */
+const rObs = new IntersectionObserver(ee => {
+  ee.forEach(e => {
+    if(e.isIntersecting){e.target.classList.add('visible');rObs.unobserve(e.target)}
+  });
+},{threshold:.05,rootMargin:'0px 0px -32px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+/* ── Active nav ──────────────────────────────────────────── */
+const navAs=[...document.querySelectorAll('.nav-links a')];
+const nObs=new IntersectionObserver(ee=>{
+  ee.forEach(e=>{
+    if(e.isIntersecting){
+      navAs.forEach(a=>a.classList.remove('active'));
+      const l=document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if(l)l.classList.add('active');
+    }
+  });
+},{rootMargin:'-35% 0px -65% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>nObs.observe(s));
+
+/* ── Toggle analysis ─────────────────────────────────────── */
+function toggleAnalysis(btn){
+  const more=btn.previousElementSibling;
+  const open=more.hasAttribute('hidden');
+  if(open){
+    more.removeAttribute('hidden');
+    more.classList.add('anim-fade-up');
+    btn.textContent='Read less';
+    btn.setAttribute('aria-expanded','true');
+  } else {
+    more.setAttribute('hidden','');
+    btn.textContent='Continue reading';
+    btn.setAttribute('aria-expanded','false');
+  }
+}
+
+/* ── Toggle statement ────────────────────────────────────── */
+function toggleStatement(btn){
+  const more=btn.previousElementSibling;
+  const open=more.hasAttribute('hidden');
+  if(open){
+    more.removeAttribute('hidden');
+    more.classList.add('anim-fade-up');
+    btn.textContent='Close';
+    btn.setAttribute('aria-expanded','true');
+  } else {
+    more.setAttribute('hidden','');
+    btn.textContent='About this research';
+    btn.setAttribute('aria-expanded','false');
+  }
+}
+
+/* ── Toggle prompt ───────────────────────────────────────── */
+function togglePrompt(btn){
+  const body=btn.nextElementSibling;
+  const open=body.hasAttribute('hidden');
+  if(open){
+    body.removeAttribute('hidden');
+    body.classList.add('anim-fade-up');
+    btn.querySelector('.toggle-label').textContent='Hide prompt';
+    btn.querySelector('.pt-icon').textContent='−';
+    btn.classList.add('open');
+    btn.setAttribute('aria-expanded','true');
+  } else {
+    body.setAttribute('hidden','');
+    btn.querySelector('.toggle-label').textContent='View prompt';
+    btn.querySelector('.pt-icon').textContent='+';
+    btn.classList.remove('open');
+    btn.setAttribute('aria-expanded','false');
+  }
+}
+
+/* ── Copy prompt ─────────────────────────────────────────── */
+function copyPrompt(btn){
+  const pre=btn.closest('.prompt-body').querySelector('.prompt-pre');
+  navigator.clipboard.writeText(pre.textContent.trim()).then(()=>{
+    const t=btn.textContent;btn.textContent='Copied';
+    setTimeout(()=>btn.textContent=t,1800);
+  }).catch(()=>{
+    const r=document.createRange();r.selectNode(pre);
+    window.getSelection().removeAllRanges();window.getSelection().addRange(r);
+  });
+}
+
+/* ── Modal ───────────────────────────────────────────────── */
+const works=[...document.querySelectorAll('.work[data-orig]')].map(w=>({
+  orig:w.dataset.orig,ai:w.dataset.ai,title:w.dataset.title
+}));
+let cur=0;
+let transitioning=false;
+
+function openModal(i){
+  cur=i;
+  const m=document.getElementById('modal');
+  m.setAttribute('aria-hidden','false');
+  renderModal(false);
+  m.classList.add('open');
+  document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('ready')));
+}
+
+function closeModal(){
+  if(transitioning)return;
+  const m=document.getElementById('modal');
+  m.classList.remove('ready');
+  setTimeout(()=>{
+    m.classList.remove('open');
+    m.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    document.getElementById('modal-orig').src='';
+    document.getElementById('modal-ai').src='';
+  },250);
+}
+
+function prevWork(){navigate((cur-1+works.length)%works.length)}
+function nextWork(){navigate((cur+1)%works.length)}
+
+function navigate(newIdx){
+  if(transitioning)return;
+  transitioning=true;
+  const imgs=[...document.querySelectorAll('.modal-pair figure img')];
+  imgs.forEach(img=>img.classList.add('dimming'));
+  setTimeout(()=>{
+    cur=newIdx;
+    renderModal(true);
+    transitioning=false;
+  },160);
+}
+
+function renderModal(withFade){
+  const w=works[cur];
+  const origImg=document.getElementById('modal-orig');
+  const aiImg=document.getElementById('modal-ai');
+  origImg.src=w.orig;
+  origImg.alt=w.title+' — Original';
+  aiImg.src=w.ai;
+  aiImg.alt=w.title+' — AI Reconstruction';
+  document.getElementById('modal-counter').textContent=
+    String(cur+1).padStart(2,'0')+' / '+String(works.length).padStart(2,'0');
+  document.getElementById('modal-title-el').textContent=w.title;
+  if(withFade){
+    const imgs=[...document.querySelectorAll('.modal-pair figure img')];
+    imgs.forEach(img=>img.classList.remove('dimming'));
+  }
+}
+
+/* Click image pair to open */
+document.querySelectorAll('.image-pair').forEach((p,i)=>
+  p.addEventListener('click',()=>openModal(i)));
+
+/* Backdrop click */
+document.getElementById('modal').addEventListener('click',e=>{
+  if(e.target===document.getElementById('modal'))closeModal();
+});
+
+/* Keyboard */
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('modal').classList.contains('open'))return;
+  if(e.key==='Escape')closeModal();
+  if(e.key==='ArrowLeft')prevWork();
+  if(e.key==='ArrowRight')nextWork();
+});
+
+/* Touch / swipe */
+let tx=0;
+const modal=document.getElementById('modal');
+modal.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+modal.addEventListener('touchend',e=>{
+  const diff=tx-e.changedTouches[0].clientX;
+  if(Math.abs(diff)>48){diff>0?nextWork():prevWork()}
+},{passive:true});
+</script>
+
+</body>
+</html>
